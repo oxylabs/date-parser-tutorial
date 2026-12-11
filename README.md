@@ -14,6 +14,7 @@ This article covers everything you need to know about parsing dates in Python. B
 
 ## Table of Contents
 
+- [What is date parsing in Python?](#what-is-date-parsing-in-python)
 - [Introduction](#introduction)
 - [Parsing Dates Into String](#parsing-dates-into-string)
   - [Quick Conversion to String Using Attributes](#quick-conversion-to-string-using-attributes)
@@ -24,6 +25,22 @@ This article covers everything you need to know about parsing dates in Python. B
 	- [Parsing Ambiguous Dates With Date Parser](#parsing-ambiguous-dates-with-date-parser)
 	- [Parsing Relative Dates With Date Parser](#parsing-relative-dates-with-date-parser)
 	- [Handling Time Zones and Languages](#handling-time-zones-and-languages)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is date parsing in Python?
+
+Date parsing is the conversion between `datetime` objects and the text that represents them
+— in both directions. Going out is `strftime`; coming in is `strptime`, which needs you to know
+the format in advance.
+
+Scraped data rarely cooperates. One site publishes `27 September 2021`, another `09/27/21`,
+another `2 hours ago`. This tutorial covers the standard library first, then
+[dateparser](https://pypi.org/project/dateparser/), which takes a string in almost any format
+or language and returns a `datetime` — including relative expressions and time zones.
 
 ## Introduction
 
@@ -319,3 +336,54 @@ datetime.datetime(2021, 9, 27, 0, 0)
 >>> parse('2021年9月17日') # Simplified Chinese
 datetime.datetime(2021, 9, 27, 0, 0)
 ```
+
+## Practical use cases
+
+| Use case | What it shows |
+| --- | --- |
+| Dates to strings | `strftime` and the `datetime` attributes, for output you control |
+| Strings to dates | `strptime` with explicit format codes, and when that is the right tool |
+| Unknown formats | `dateparser.parse` on input whose format you cannot predict |
+| Ambiguous dates | `DATE_ORDER` settings for strings like `09/07/21`, where the answer is a choice |
+| Relative dates | `2 hours ago` and `last Friday` resolved to real timestamps |
+| Locales and time zones | Over 200 locales, and returning timezone-aware objects |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=date-parser-tutorial&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### `datetime.strptime` or `dateparser`?
+
+`strptime` when every input has the same known format: it is faster and fails loudly on anything unexpected. `dateparser` when the format varies, which is the normal case for scraped data.
+
+### How do I resolve `09/07/21` — is that September or July?
+
+That is genuinely ambiguous, so you have to say. Pass `settings={'DATE_ORDER': 'MDY'}` (or `'DMY'`) to `dateparser.parse`. The example is below.
+
+### What is the difference between a naive and an aware datetime?
+
+An aware object carries `tzinfo`; a naive one does not, and so cannot be compared safely against a timestamp from elsewhere. Use `RETURN_AS_TIMEZONE_AWARE` with `TIMEZONE` to get aware objects out of `dateparser`.
+
+### Does it handle non-English dates?
+
+Yes — over 200 locales, with the language detected from the string. The examples below parse Hindi, Russian and Simplified Chinese without being told which is which.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=date-parser-tutorial&groupid=877) — structured results with dates already normalised, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=date-parser-tutorial&groupid=877)
+- [Price parsing tutorial](https://github.com/oxylabs/Price-Parsing-Tutorial) — the same problem for prices
+- [How to parse XML in Python](https://github.com/oxylabs/how-to-parse-xml-in-python)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=date-parser-tutorial&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=date-parser-tutorial&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
